@@ -1,0 +1,7 @@
+/* Design System STII — ponto de entrada.
+   Importar este único arquivo no app.css / Vite (ordem importa). */
+
+@import './tokens.css';     /* 1. variáveis — sempre primeiro */
+@import './base.css';       /* 2. reset + elementos HTML nativos */
+@import './utilities.css';  /* 3. classes derivadas dos tokens */
+@import './responsive.css'; /* 4. breakpoints e overrides responsivos */

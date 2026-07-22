@@ -1,0 +1,150 @@
+/* ==========================================================================
+   DESIGN SYSTEM STII — RESPONSIVE.CSS
+   Modelo de breakpoints mobile-first, a ser usado como referência para
+   qualquer regra responsiva do projeto (não apenas para as utilities).
+
+   ⚠️ CSS não permite var() dentro da condição de @media — os valores em
+   px abaixo precisam ficar sincronizados manualmente com os tokens
+   --bp-* em tokens.css. Se mudar um, mude o outro.
+
+   ⚠️ Breakpoints marcados como TODO-CONFIRMAR em tokens.css — ajuste os
+   valores em px aqui e lá assim que a página de Grid for validada no Figma.
+
+   Estratégia: mobile-first. As regras base (fora de qualquer @media) valem
+   para mobile (0px+); cada media query abaixo SOBRESCREVE apenas o que
+   muda a partir daquele breakpoint.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   1. TABELA DE REFERÊNCIA (documentação — não é CSS executável)
+   ------------------------------------------------------------------------
+   Nome         | Min-width | Colunas | Margem | Gutter | Dispositivo de ref.
+   -------------|-----------|---------|--------|--------|---------------------
+   mobile       | 0px       | 4       | 16px   | 16px   | baseline
+   mobile-lg    | 430px     | 4       | 20px   | 16px   | iPhone 17 Pro Max
+   tablet       | 744px     | 8       | 32px   | 24px   | iPad mini 8.3
+   tablet-lg    | 1024px    | 8       | 48px   | 24px   | iPad Pro 12.9
+   desktop      | 1280px    | 12      | 64px   | 24px   | —
+   tv           | 1920px    | 12      | 80px   | 32px   | —
+   ------------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------------
+   2. GRID RESPONSIVO — sobrescreve os tokens de grid definidos em :root
+   Assim, qualquer componente que use var(--grid-columns), var(--grid-margin)
+   e var(--grid-gutter) se adapta automaticamente por breakpoint.
+   ------------------------------------------------------------------------ */
+
+/* mobile (0px+) — valores já definidos em tokens.css :root, repetidos aqui
+   apenas por clareza documental */
+:root {
+  --grid-columns: 4;
+  --grid-margin: 16px;
+  --grid-gutter: 16px;
+}
+
+@media (min-width: 430px) { /* mobile-lg — iPhone 17 Pro Max */
+  :root {
+    --grid-margin: 20px;
+  }
+}
+
+@media (min-width: 744px) { /* tablet — iPad mini 8.3 */
+  :root {
+    --grid-columns: 8;
+    --grid-margin: 32px;
+    --grid-gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) { /* tablet-lg — iPad Pro 12.9 */
+  :root {
+    --grid-margin: 48px;
+  }
+}
+
+@media (min-width: 1280px) { /* desktop */
+  :root {
+    --grid-columns: 12;
+    --grid-margin: 64px;
+    --container-max: 1280px;
+  }
+}
+
+@media (min-width: 1920px) { /* tv */
+  :root {
+    --grid-margin: 80px;
+    --grid-gutter: 32px;
+    --container-max: 1920px;
+  }
+}
+
+/* ------------------------------------------------------------------------
+   3. CONTAINER E GRID DE COLUNAS — consumindo os tokens acima
+   ------------------------------------------------------------------------ */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--grid-margin);
+  padding-right: var(--grid-margin);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), 1fr);
+  gap: var(--grid-gutter);
+}
+
+/* ------------------------------------------------------------------------
+   4. MODELO — utilitários responsivos (padrão a seguir/estender)
+   Sufixo indica a partir de qual breakpoint a regra passa a valer.
+   Exemplo de uso: <div class="d-none d-flex-tablet"> ... </div>
+   Extenda este padrão para outras utilities conforme a necessidade real
+   do projeto for aparecendo — evite gerar todas de uma vez sem uso.
+   ------------------------------------------------------------------------ */
+
+@media (min-width: 430px) {
+  .d-none-mobile-lg  { display: none; }
+  .d-block-mobile-lg { display: block; }
+  .d-flex-mobile-lg  { display: flex; }
+}
+
+@media (min-width: 744px) {
+  .d-none-tablet  { display: none; }
+  .d-block-tablet { display: block; }
+  .d-flex-tablet  { display: flex; }
+  .flex-row-tablet { flex-direction: row; }
+  .flex-col-tablet { flex-direction: column; }
+}
+
+@media (min-width: 1024px) {
+  .d-none-tablet-lg  { display: none; }
+  .d-block-tablet-lg { display: block; }
+  .d-flex-tablet-lg  { display: flex; }
+}
+
+@media (min-width: 1280px) {
+  .d-none-desktop  { display: none; }
+  .d-block-desktop { display: block; }
+  .d-flex-desktop  { display: flex; }
+  .flex-row-desktop { flex-direction: row; }
+  .flex-col-desktop { flex-direction: column; }
+}
+
+@media (min-width: 1920px) {
+  .d-none-tv  { display: none; }
+  .d-block-tv { display: block; }
+  .d-flex-tv  { display: flex; }
+}
+
+/* ------------------------------------------------------------------------
+   5. TIPOGRAFIA RESPONSIVA — exemplo de modelo (headings maiores em telas
+   grandes). Ajuste os tamanhos conforme a escala tipográfica confirmada.
+   ------------------------------------------------------------------------ */
+
+@media (min-width: 1280px) {
+  .heading-1 { font-size: var(--text-5xl); }
+  .heading-2 { font-size: var(--text-4xl); }
+}
