@@ -11,28 +11,28 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--text-base);
+  font-size: var(--text-16);
   line-height: var(--leading-normal);
   color: var(--text-primary);
   background-color: var(--bg-default);
 }
 
 h1, h2, h3, h4, h5, h6 {
-  margin: 0 0 var(--space-2) 0;
+  margin: 0 0 var(--scale-layout-2xb) 0;
   font-family: var(--font-heading);
   font-weight: var(--font-weight-bold);
   color: var(--text-primary);
   line-height: var(--leading-tight);
 }
 
-h1 { font-size: var(--text-4xl); }
-h2 { font-size: var(--text-3xl); }
-h3 { font-size: var(--text-2xl); }
-h4 { font-size: var(--text-xl); }
-h5 { font-size: var(--text-lg); }
-h6 { font-size: var(--text-md); font-weight: var(--font-weight-semibold); }
+h1 { font-size: var(--text-40); }
+h2 { font-size: var(--text-32); }
+h3 { font-size: var(--text-24); }
+h4 { font-size: var(--text-20); }
+h5 { font-size: var(--text-18); }
+h6 { font-size: var(--text-16); font-weight: var(--font-weight-semibold); }
 
-p { margin: 0 0 var(--space-2) 0; }
+p { margin: 0 0 var(--scale-layout-2xb) 0; }
 
 a {
   color: var(--action-primary);
@@ -47,7 +47,7 @@ code, pre, kbd, samp {
 
 input, select, textarea, button {
   font-family: inherit;
-  font-size: var(--text-base);
+  font-size: var(--text-16);
 }
 
 table {
@@ -59,6 +59,6 @@ img, svg, video { max-width: 100%; display: block; }
 
 hr {
   border: none;
-  border-top: var(--border-width-sm) solid var(--border-default);
-  margin: var(--space-4) 0;
+  border-top: var(--surface-border-width-sm) solid var(--border-default);
+  margin: var(--scale-layout-4xb) 0;
 }
